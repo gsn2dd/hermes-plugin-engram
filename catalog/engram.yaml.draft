@@ -1,0 +1,39 @@
+# DRAFT, NOT SENT. Becomes plugin-catalog/engram.yaml in a PR to NousResearch/hermes-agent,
+# opened by the repository owner (rule 5). Fill REPO and SHA after the standalone repo is
+# public: sha = the full 40-character commit that `hermes plugins validate` passed on.
+name: engram
+title: engram
+repo: https://github.com/REPO_OWNER/hermes-plugin-engram
+sha: 0000000000000000000000000000000000000000
+version: "0.1.0"
+description: >-
+  Long-term memory from a self-hosted engram server, beside the built-in MEMORY.md and
+  USER.md (additive). Semantic recall each turn, with every result labelled seen
+  (observed / sourced), inferred (a summary) or thought (unverified idea); memories
+  already shown in the session are not repeated; use-strengthened ranking and links;
+  supersede instead of overwrite, including for edits Hermes makes to its own memory
+  files. Tools: engram_recall, engram_remember, engram_supersede. Requires a separately
+  running engram server. Disclosure — recall queries, finished turns (up to 1,500 user
+  and 2,500 assistant characters per turn by default, the full turn with
+  turn_capture=ingest, or none with turn_capture=off), mirrored built-in memory writes
+  and the list of a session's prompts are sent to the configured engram URLs
+  (127.0.0.1:8080 MCP and 127.0.0.1:8081 ingest by default). Plain HTTP is refused for
+  any host but loopback, and the plugin refuses an MCP endpoint that redirects it to
+  another origin. engram itself sends text to the embedding provider its owner
+  configured. Optional tokens come through Hermes's scoped secret API. Writes
+  engram.json and engram/mirror_ids.json in the active Hermes home. Standard library
+  only; no telemetry, self-updater, shell commands or background daemon.
+maintainer: REPO_OWNER
+tier: community
+category: memory
+docs_url: https://github.com/REPO_OWNER/hermes-plugin-engram/blob/0000000000000000000000000000000000000000/README.md
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []
+known_issues:
+  - Run hermes memory setup after installation to select engram and set its address.
+  - Results carry seen/inferred labels and server-side no-repeat recall only with engram 0.6.0 or newer.
+  - Removing an entry from MEMORY.md or USER.md does not remove it from engram (engram never deletes).
+requires_hermes: ">=0.21.6"

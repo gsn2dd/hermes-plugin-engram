@@ -1,0 +1,8 @@
+name: engram
+version: 0.1.0
+description: "engram long-term memory beside the built-in MEMORY.md / USER.md: semantic recall with seen/inferred labels, use-strengthened links, supersede. Talks to your own engram server on localhost."
+requires_hermes: ">=0.21.6"
+hooks:
+  - on_session_end
+  - on_memory_write
+  - on_session_switch
